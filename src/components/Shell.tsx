@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import { AVATAR_HUES, avatarHue, avatarStyle, initials, shortTime, statusLabel } from "@/lib/format";
 import { AvatarPicker } from "./AvatarPicker";
@@ -54,6 +54,13 @@ export function Shell({
   const [shape, setShape] = useState("squircle");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+
+  /* Any page can ask for the New bot dialog with a plain button. */
+  useEffect(() => {
+    const open = () => setNewBot(true);
+    window.addEventListener("chipbot:new-bot", open);
+    return () => window.removeEventListener("chipbot:new-bot", open);
+  }, []);
 
   const shown = bots.filter((b) => {
     const q = query.trim().toLowerCase();
@@ -152,9 +159,6 @@ export function Shell({
           </nav>
 
           <div className="side-foot">
-            <div className="side-theme">
-              <ThemeSwitch compact />
-            </div>
             <InstallButton />
             <button
               type="button"
@@ -165,18 +169,23 @@ export function Shell({
               <span className="grow" />
               <span className="kbd">⌘K</span>
             </button>
+            <p className="side-label side-group">Workspace</p>
             <Link href="/library" className="side-link">
               <span className="side-ico">▤</span> Library
             </Link>
             <Link href="/routines" className="side-link">
               <span className="side-ico">◷</span> Routines
             </Link>
+            <p className="side-label side-group">Account</p>
             <Link href="/settings" className="side-link">
               <span className="side-ico">⌁</span> Connect apps &amp; settings
             </Link>
             <Link href="/privacy" className="side-link">
               <span className="side-ico">◌</span> Privacy
             </Link>
+            <div className="side-theme">
+              <ThemeSwitch compact />
+            </div>
             <div className="user-row">
               <span className="avatar-you">{initials(user.name)}</span>
               <span className="user-row-body">
@@ -192,7 +201,16 @@ export function Shell({
 
         {nav && <button type="button" className="nav-scrim" onClick={() => setNav(false)} aria-label="Close bots" />}
 
-        <main className={`main ${flush ? "flush" : ""}`}>{children}</main>
+        <main className={`main ${flush ? "flush" : ""}`}>
+          {/* Every page except the chat gets its own menu button on a phone. */}
+          {!flush && (
+            <div className="mobile-nav">
+              <NavToggle />
+              <span className="mobile-brand">ChipBot</span>
+            </div>
+          )}
+          {children}
+        </main>
 
         {right && <aside className={`details ${rightOpen ? "open" : ""}`}>{right}</aside>}
       </div>

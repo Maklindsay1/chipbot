@@ -407,6 +407,12 @@ p { margin: 0; }
   color: var(--text-3);
   padding: 6px 6px 4px;
 }
+.side-label.side-group {
+  font-size: 10.5px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 12px 8px 4px;
+}
 .side-empty { font-size: 12.5px; color: var(--text-3); padding: 8px 6px; line-height: 1.5; }
 
 .bot-row {
@@ -2178,6 +2184,61 @@ p { margin: 0; }
   }
   .details.open::before { display: none; }
   .pane-head { padding: max(12px, env(safe-area-inset-top)) 12px 10px 16px; }
+}
+
+/* A small top bar on the pages that are not the chat. */
+.mobile-nav { display: none; }
+
+/* ---------- home: the bot list comes first ---------- */
+
+.home-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.bot-list { padding: 6px; }
+.bot-list .home-row {
+  padding: 12px;
+  min-height: 64px;
+  border-radius: 14px;
+}
+.bot-list .home-row + .home-row { margin-top: 2px; }
+.bot-list .home-row:hover { background: rgba(var(--ink), 0.04); }
+.home-row .pill { flex: none; }
+.home-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 16px;
+  margin-top: 16px;
+}
+.apps-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 12px 14px;
+}
+
+@media (max-width: 860px) {
+  .home-grid { grid-template-columns: 1fr; }
+  .bot-list .home-row { min-height: 68px; }
+  .page-head h1 { font-size: 25px; }
+  .page-head p { font-size: 14px; }
+  .mobile-nav .nav-toggle::before { content: "\2261"; font-size: 20px; }
+  .mobile-nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: max(10px, env(safe-area-inset-top)) 14px 2px;
+  }
+  .mobile-brand { font-size: 15px; font-weight: 620; letter-spacing: -0.01em; }
+  .page { padding-top: 8px; }
+  /* An activity row reads as one line on a phone, without the clock. */
+  .feed-item { align-items: flex-start; }
+  .feed-item .kind { flex: none; }
+  .feed-item .txt { line-height: 1.45; }
+  .feed-item .tiny.nowrap { display: none; }
 }
 
 @media (max-width: 560px) {

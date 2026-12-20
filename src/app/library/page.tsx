@@ -40,8 +40,8 @@ export default async function LibraryPage() {
       <div className="page">
         <div className="page-head">
           <div>
-            <p className="eyebrow">Library</p>
-            <h1>Files your bots made</h1>
+            <p className="eyebrow">Files from every bot</p>
+            <h1>Library</h1>
             <p>Notes, reports, downloads and uploads. Each file lives in its bot&apos;s computer.</p>
           </div>
           <span className="pill">{total} {total === 1 ? "file" : "files"}</span>

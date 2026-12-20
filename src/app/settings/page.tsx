@@ -71,7 +71,7 @@ export default async function SettingsPage({
       <div className="page">
       <div className="page-head">
         <div>
-          <p className="eyebrow">Settings</p>
+          <p className="eyebrow">Your account</p>
           <h1>Settings</h1>
           <p>Theme, approvals, model keys, apps, memory and the bot computer. All in one place.</p>
         </div>

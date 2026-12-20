@@ -9,6 +9,7 @@ import { botRoster } from "@/lib/roster";
 import { avatarStyle, fmtClock, initials, statusLabel } from "@/lib/format";
 import { Shell } from "@/components/Shell";
 import { StarterBots } from "@/components/StarterBots";
+import { NewBotButton } from "@/components/NewBotButton";
 import { SponsorCard } from "@/components/Sponsor";
 import { pickSponsor } from "@/lib/sponsors";
 import type { Task } from "@/lib/types";
@@ -32,7 +33,8 @@ const KIND_LABEL: Record<string, string> = {
   error: "error",
 };
 
-export default async function OfficePage() {
+/* Home is the bot list, like the app: pick a bot, or hire one. */
+export default async function BotsPage() {
   const user = await currentUser();
   if (!user) redirect("/");
 
@@ -41,7 +43,7 @@ export default async function OfficePage() {
   const feed = all<FeedRow>(
     `SELECT e.id, e.kind, e.text, e.created_at, b.name AS bot_name
      FROM events e JOIN bots b ON b.id = e.bot_id
-     WHERE b.user_id = ? ORDER BY e.id DESC LIMIT 40`,
+     WHERE b.user_id = ? ORDER BY e.id DESC LIMIT 8`,
     user.id,
   );
   const tasks = all<Task & { bot_name: string }>(
@@ -55,118 +57,89 @@ export default async function OfficePage() {
 
   return (
     <Shell user={{ name: user.name, email: user.email }} bots={bots}>
-      <div className="page">
+      <div className="page home">
         <div className="page-head">
           <div>
-            <p className="eyebrow">Your bots</p>
-            <h1>Good to see you, {user.name.split(" ")[0]}.</h1>
-            <p>
-              {bots.length === 0
-                ? "No bots yet. Use + at the top of the bot list to hire one."
-                : `${bots.length} bot${bots.length === 1 ? "" : "s"} at work. Open one to talk, or watch its computer.`}
-            </p>
+            <p className="eyebrow">{user.name.split(" ")[0]}&apos;s workspace</p>
+            <h1>Bots</h1>
+            <p>Pick a bot and talk to it like a coworker. Each one has its own computer.</p>
           </div>
-          <span className="pill">{user.plan === "free" ? "Free plan" : user.plan}</span>
         </div>
 
-        <div className="limits" style={{ marginBottom: 20 }}>
-          <span className="limit">
-            <span className="lbl">Bots</span>
-            <span className="val">{limits.bots.used} / {limits.bots.limit === Infinity ? "∞" : limits.bots.limit}</span>
-          </span>
-          <span className="limit">
-            <span className="lbl">Routines</span>
-            <span className="val">{limits.routines.used} / {limits.routines.limit === Infinity ? "∞" : limits.routines.limit}</span>
-          </span>
-          <span className="limit">
-            <span className="lbl">Messages today</span>
-            <span className="val">{limits.messages.used} / {limits.messages.limit === Infinity ? "∞" : limits.messages.limit}</span>
+        <div className="home-bar">
+          <NewBotButton />
+          <span className="tiny faint">
+            {bots.length} of {limits.bots.limit === Infinity ? "∞" : limits.bots.limit} bots · {limits.messages.used} of{" "}
+            {limits.messages.limit === Infinity ? "∞" : limits.messages.limit} messages today ·{" "}
+            {mode === "docker" ? "Docker computers" : "Local computers"}
           </span>
         </div>
 
-        <div className="office-grid">
-          <div className="stack">
-            <div className="panel">
-              <div className="panel-head">
-                <h2>Team</h2>
-                <span className="tiny faint">{mode === "docker" ? "Docker computers" : "Local computers"}</span>
-              </div>
-              {bots.length === 0 && <StarterBots />}
-              {bots.map((bot) => {
-                const task = tasks.find((t) => t.bot_id === bot.id);
-                return (
-                  <Link key={bot.id} href={`/bots/${bot.id}`} className="bot-row team-row">
-                    <span className={`av ${bot.status}`} style={avatarStyle(bot)}>
-                      {initials(bot.name)}
-                      {bot.status === "working" && <i className="av-ring" />}
-                    </span>
-                    <span className="bot-row-body">
-                      <span className="bot-row-top">
-                        <b>{bot.name}</b>
-                        <span className="pill pill-sm">{statusLabel(bot.status)}</span>
-                      </span>
-                      <span className="bot-row-preview">{task ? task.title : bot.job}</span>
-                    </span>
-                  </Link>
-                );
-              })}
-            </div>
-
-            <div className="panel">
-              <div className="panel-head">
-                <h2>What happened</h2>
-                <span className="tiny faint">Every bot, newest first</span>
-              </div>
-              <div className="feed">
-                {feed.length === 0 && (
-                  <div className="feed-empty">Quiet in the office. Open a bot and give it a task.</div>
-                )}
-                {feed.map((item) => (
-                  <div className="feed-item" key={item.id}>
-                    <span className="kind">{KIND_LABEL[item.kind] ?? item.kind}</span>
-                    <span className="txt">
-                      <b>{item.bot_name}</b> · {item.text}
-                    </span>
-                    <span className="tiny faint nowrap">{fmtClock(item.created_at)}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          <div className="stack">
-            <div className="panel">
-              <div className="panel-head">
-                <h2>Connections</h2>
-                <span className={`pill pill-sm ${connectors.some((c) => c.connected) ? "pill-green" : ""}`}>
-                  {connectors.some((c) => c.connected) ? "Gmail live" : "Mock mode"}
+        <section className="panel bot-list">
+          {bots.length === 0 && <StarterBots />}
+          {bots.map((bot) => {
+            const task = tasks.find((t) => t.bot_id === bot.id);
+            return (
+              <Link key={bot.id} href={`/bots/${bot.id}`} className="bot-row home-row">
+                <span className={`av ${bot.status}`} style={avatarStyle(bot)}>
+                  {initials(bot.name)}
+                  {bot.status === "working" && <i className="av-ring" />}
                 </span>
-              </div>
-              <div className="panel-body stack" style={{ gap: 10 }}>
-                {connectors.map((c) => (
-                  <div className="row between" key={c.id}>
-                    <span className="small">{c.label}</span>
-                    <span className={`pill pill-sm ${c.connected ? "pill-green" : ""}`}>
-                      {c.connected ? "live" : "mock"}
-                    </span>
-                  </div>
-                ))}
-                <Link href="/settings" className="btn btn-sm" style={{ marginTop: 4 }}>
-                  Manage connections
+                <span className="bot-row-body">
+                  <span className="bot-row-top">
+                    <b>{bot.name}</b>
+                    <span className="bot-row-time">{bot.preview_at ? fmtClock(bot.preview_at) : ""}</span>
+                  </span>
+                  <span className="bot-row-preview">{task ? task.title : bot.job}</span>
+                </span>
+                <span className={`pill pill-sm ${bot.status === "needs_you" ? "pill-amber" : ""}`}>
+                  {statusLabel(bot.status)}
+                </span>
+              </Link>
+            );
+          })}
+        </section>
+
+        <div className="home-grid">
+          <section className="panel">
+            <div className="panel-head">
+              <h2>Recent activity</h2>
+              <Link className="tiny faint" href="/library">
+                Files
+              </Link>
+            </div>
+            <div className="feed">
+              {feed.length === 0 && <div className="feed-empty">Quiet in the office. Give a bot a task.</div>}
+              {feed.map((item) => (
+                <div className="feed-item" key={item.id}>
+                  <span className="kind">{KIND_LABEL[item.kind] ?? item.kind}</span>
+                  <span className="txt">
+                    <b>{item.bot_name}</b> · {item.text.length > 90 ? `${item.text.slice(0, 88)}…` : item.text}
+                  </span>
+                  <span className="tiny faint nowrap">{fmtClock(item.created_at)}</span>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <div className="stack">
+            <section className="panel">
+              <div className="panel-head">
+                <h2>Apps</h2>
+                <Link className="tiny faint" href="/settings?tab=apps">
+                  Manage
                 </Link>
               </div>
-            </div>
+              <div className="panel-body apps-row">
+                {connectors.map((c) => (
+                  <span className="pill pill-sm" key={c.id} title={c.blurb}>
+                    {c.label} {c.connected ? "live" : "mock"}
+                  </span>
+                ))}
+              </div>
+            </section>
 
             <SponsorCard sponsor={sponsor} />
-
-            <div className="panel">
-              <div className="panel-head"><h2>How it works</h2></div>
-              <div className="howto">
-                <div className="step"><span className="num">1</span><div><b>Chat is the work order</b><p>Ask in plain words. Your bot plans, acts and reports back.</p></div></div>
-                <div className="step"><span className="num">2</span><div><b>Approvals protect you</b><p>Mail, Slack, Notion, calendar and risky shell commands wait for one tap.</p></div></div>
-                <div className="step"><span className="num">3</span><div><b>Routines remember the steps</b><p>Save a task once and pick a schedule.</p></div></div>
-              </div>
-            </div>
           </div>
         </div>
       </div>

@@ -36,8 +36,8 @@ export default async function RoutinesPage() {
       <div className="page">
       <div className="page-head">
         <div>
-          <p className="eyebrow">Routines</p>
-          <h1>Teach once. Repeat on a schedule.</h1>
+          <p className="eyebrow">Saved tasks on a schedule</p>
+          <h1>Routines</h1>
           <p>
             A routine is a saved task: your bot runs it on the clock with the same browser, files and terminal.
             Anything risky still waits for your approval.
