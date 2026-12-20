@@ -82,3 +82,19 @@ Back up the database now and then:
 ```bash
 docker compose exec chipbot npm run backup
 ```
+
+## Temporary link (for showing the app now)
+
+Until the VM is ready, ChipBot can run here and be shared through a free
+Cloudflare tunnel. Two commands do all of it:
+
+- `npm run keepalive` starts a watchdog. It checks every 20 seconds. If the app
+  or the tunnel stops, it starts it again by itself.
+- `npm run link` gives you the public link. It also starts the watchdog when it
+  is not running. Wait a few seconds if the link is new.
+
+The link is written to `.chipbot/live-link.txt`. If the link itself is replaced,
+run `npm run link` again to get the new one. The watchdog log is `/tmp/cb-watch.log`.
+
+This link lasts while this machine runs. A new link is needed after a machine
+restart. For a link that never changes, use the VM steps above.

@@ -11,7 +11,9 @@
     "typecheck": "tsc --noEmit",
     "evals": "node scripts/evals.mjs",
     "check:sponsors": "node --no-warnings scripts/sponsor-check.mjs",
-    "backup": "node scripts/backup.mjs"
+    "backup": "node scripts/backup.mjs",
+    "keepalive": "bash scripts/keep-alive.sh",
+    "link": "bash scripts/link.sh"
   },
   "dependencies": {
     "next": "15.5.4",
