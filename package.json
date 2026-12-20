@@ -1,0 +1,27 @@
+{
+  "name": "chipbot",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ChipBot — free, open-source AI teammates with their own computer.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "start": "next start -p 3000",
+    "typecheck": "tsc --noEmit",
+    "evals": "node scripts/evals.mjs",
+    "check:sponsors": "node --no-warnings scripts/sponsor-check.mjs",
+    "backup": "node scripts/backup.mjs"
+  },
+  "dependencies": {
+    "next": "15.5.4",
+    "react": "19.1.1",
+    "react-dom": "19.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "24.3.0",
+    "@types/react": "19.1.10",
+    "@types/react-dom": "19.1.7",
+    "typescript": "5.9.2"
+  }
+}

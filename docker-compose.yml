@@ -1,0 +1,28 @@
+# ChipBot + Docker bot computers.
+# 1. Build the bot image: docker build -f docker/bot.Dockerfile -t chipbot/desktop:latest docker/
+# 2. docker compose up --build
+services:
+  chipbot:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      CHIPBOT_SANDBOX: docker
+      CHIPBOT_BOT_IMAGE: chipbot/desktop:latest
+      CHIPBOT_DATA_DIR: /data
+      CHIPBOT_SECRET: ${CHIPBOT_SECRET:-change-me-chipbot-secret}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      CLOUDFLARE_API_KEY: ${CLOUDFLARE_API_KEY:-}
+      CLOUDFLARE_ACCOUNT_ID: ${CLOUDFLARE_ACCOUNT_ID:-}
+      ZAI_API_KEY: ${ZAI_API_KEY:-}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434/v1}
+    volumes:
+      - chipbot-data:/data
+      # Lets ChipBot start one container per bot.
+      - /var/run/docker.sock:/var/run/docker.sock
+    restart: unless-stopped
+
+volumes:
+  chipbot-data:
