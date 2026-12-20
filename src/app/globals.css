@@ -2189,6 +2189,125 @@ p { margin: 0; }
 /* A small top bar on the pages that are not the chat. */
 .mobile-nav { display: none; }
 
+/* Bright, friendly avatars, like the app's own. */
+.av {
+  color: #fff;
+  background: linear-gradient(160deg, hsl(var(--h) 72% 60%), hsl(var(--h) 68% 44%));
+  border: 0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 6px 14px -10px rgba(0, 0, 0, 0.45);
+}
+.av.working {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 0 0 3px hsl(var(--h) 70% 60% / 0.25);
+}
+.av.needs_you {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 0 0 2px hsl(var(--h) 70% 60% / 0.45);
+}
+
+/* Search box and one clean New bot button. */
+.home-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.search-pill {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 46px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-3);
+  font-size: 15px;
+}
+.search-pill input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  outline: none;
+  font-size: 15px;
+  color: var(--text);
+}
+.search-pill input::placeholder { color: var(--text-3); }
+.search-pill input[type="search"]::-webkit-search-cancel-button { display: none; }
+.btn.new-bot {
+  height: 46px;
+  gap: 8px;
+  padding: 0 18px 0 12px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-weight: 560;
+  flex: none;
+  box-shadow: 0 12px 26px -24px rgba(0, 0, 0, 0.5);
+}
+.btn.new-bot:hover { background: var(--surface-2); }
+.new-bot-plus {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--amber);
+  color: #1b1204;
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+  line-height: 1;
+  font-weight: 600;
+}
+
+/* Big bot cards. */
+.bot-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 12px;
+}
+.bot-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
+  border-radius: 22px;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  box-shadow: 0 20px 44px -38px rgba(0, 0, 0, 0.55);
+  transition: transform 0.16s var(--ease), box-shadow 0.16s var(--ease), border-color 0.16s var(--ease);
+}
+.bot-card:hover {
+  transform: translateY(-1px);
+  border-color: var(--border);
+  box-shadow: 0 24px 50px -34px rgba(0, 0, 0, 0.5);
+}
+.bot-card-top { display: flex; align-items: flex-start; gap: 12px; }
+.bot-card .card-av { --sz: 54px; font-size: 18px; }
+.bot-card-id { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.bot-card-id b {
+  font-size: 17px;
+  font-weight: 620;
+  letter-spacing: -0.01em;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.bot-card-job {
+  font-size: 13.5px;
+  color: var(--text-2);
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.bot-card-foot { display: flex; align-items: center; gap: 8px; }
+.bot-card-foot .tiny { margin-left: auto; }
+.home-empty { padding: 16px; }
+.home-meta { font-size: 11.5px; color: var(--text-3); margin-top: 14px; }
+
 /* ---------- home: the bot list comes first ---------- */
 
 .home-bar {
@@ -2242,6 +2361,9 @@ p { margin: 0; }
 }
 
 @media (max-width: 560px) {
+  .bot-cards { grid-template-columns: 1fr; }
+  .btn.new-bot { padding: 0 14px 0 10px; }
+  .new-bot-label { font-size: 14px; }
   .hero { text-align: center; padding-top: 34px; }
   .hero-actions { flex-direction: column; }
   .hero-actions .btn { justify-content: center; }

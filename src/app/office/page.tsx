@@ -6,10 +6,9 @@ import { getLimits } from "@/lib/limits";
 import { listConnectors } from "@/lib/connectors";
 import { sandboxMode } from "@/lib/sandbox";
 import { botRoster } from "@/lib/roster";
-import { avatarStyle, fmtClock, initials, statusLabel } from "@/lib/format";
+import { fmtClock } from "@/lib/format";
 import { Shell } from "@/components/Shell";
-import { StarterBots } from "@/components/StarterBots";
-import { NewBotButton } from "@/components/NewBotButton";
+import { BotHome } from "@/components/BotHome";
 import { SponsorCard } from "@/components/Sponsor";
 import { pickSponsor } from "@/lib/sponsors";
 import type { Task } from "@/lib/types";
@@ -66,39 +65,16 @@ export default async function BotsPage() {
           </div>
         </div>
 
-        <div className="home-bar">
-          <NewBotButton />
-          <span className="tiny faint">
-            {bots.length} of {limits.bots.limit === Infinity ? "∞" : limits.bots.limit} bots · {limits.messages.used} of{" "}
-            {limits.messages.limit === Infinity ? "∞" : limits.messages.limit} messages today ·{" "}
-            {mode === "docker" ? "Docker computers" : "Local computers"}
-          </span>
-        </div>
+        <BotHome
+          bots={bots}
+          tasks={Object.fromEntries(tasks.map((t) => [t.bot_id, t.title]))}
+        />
 
-        <section className="panel bot-list">
-          {bots.length === 0 && <StarterBots />}
-          {bots.map((bot) => {
-            const task = tasks.find((t) => t.bot_id === bot.id);
-            return (
-              <Link key={bot.id} href={`/bots/${bot.id}`} className="bot-row home-row">
-                <span className={`av ${bot.status}`} style={avatarStyle(bot)}>
-                  {initials(bot.name)}
-                  {bot.status === "working" && <i className="av-ring" />}
-                </span>
-                <span className="bot-row-body">
-                  <span className="bot-row-top">
-                    <b>{bot.name}</b>
-                    <span className="bot-row-time">{bot.preview_at ? fmtClock(bot.preview_at) : ""}</span>
-                  </span>
-                  <span className="bot-row-preview">{task ? task.title : bot.job}</span>
-                </span>
-                <span className={`pill pill-sm ${bot.status === "needs_you" ? "pill-amber" : ""}`}>
-                  {statusLabel(bot.status)}
-                </span>
-              </Link>
-            );
-          })}
-        </section>
+        <p className="home-meta">
+          {bots.length} of {limits.bots.limit === Infinity ? "∞" : limits.bots.limit} bots ·{" "}
+          {limits.messages.used} of {limits.messages.limit === Infinity ? "∞" : limits.messages.limit} messages today ·{" "}
+          {mode === "docker" ? "Docker computers" : "Local computers"}
+        </p>
 
         <div className="home-grid">
           <section className="panel">
