@@ -2095,6 +2095,17 @@ p { margin: 0; }
 .composer .attach-btn.mic-btn:hover,
 .composer .attach-btn.skill-btn:hover { background: rgba(var(--ink), 0.07); color: var(--text); }
 .composer .send { box-shadow: 0 8px 20px -14px rgba(0, 0, 0, 0.5); }
+
+/* Chat text keeps the model's own lines, so lists and bold steps show like the app. */
+.bubble-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.bubble-text b { font-weight: 650; }
+.bubble-text code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.9em;
+  background: rgba(var(--ink), 0.07);
+  padding: 1px 5px;
+  border-radius: 6px;
+}
 .composer-hint { font-size: 11px; margin-top: 7px; }
 
 /* A phone: the app's own screen. Bots open from the round button on the left. */
@@ -2189,13 +2200,27 @@ p { margin: 0; }
 /* A small top bar on the pages that are not the chat. */
 .mobile-nav { display: none; }
 
-/* Bright, friendly avatars, like the app's own. */
-.av {
-  color: #fff;
+/* Bright bot faces, like the app's own: two white eyes, no letters. */
+.av, .av.sm, .av.xs, .av.lg {
+  color: transparent;
   background: linear-gradient(160deg, hsl(var(--h) 72% 60%), hsl(var(--h) 68% 44%));
   border: 0;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 6px 14px -10px rgba(0, 0, 0, 0.45);
 }
+.av::before,
+.av::after {
+  content: "";
+  position: absolute;
+  width: 15%;
+  height: 36%;
+  top: 34%;
+  background: #fff;
+  border-radius: 999px;
+  transform: rotate(-14deg);
+}
+.av::before { left: 30%; }
+.av::after { left: 55%; }
+.av.xs::before, .av.xs::after { height: 34%; }
 .av.working {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 0 0 3px hsl(var(--h) 70% 60% / 0.25);
 }

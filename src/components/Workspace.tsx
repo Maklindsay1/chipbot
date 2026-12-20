@@ -8,6 +8,7 @@ import type { DeskSnapshot } from "@/lib/desk";
 import { avatarStyle, fmtClock, initials, statusLabel } from "@/lib/format";
 import type { RosterBot } from "@/lib/roster";
 import { Shell, NavToggle } from "./Shell";
+import { BubbleText } from "./BubbleText";
 import type { Skill } from "@/lib/skills";
 import { DeskPanel } from "./DeskPanel";
 import { VoiceLive } from "./VoiceLive";
@@ -550,7 +551,9 @@ export function Workspace({
 
         <div className="transcript" ref={scrollRef}>
           <div className="thread">
-            <div className="dayline">{messages.length ? "Today" : ""}</div>
+            <div className="dayline">
+              {messages.length ? `Today · ${fmtClock(messages[0].created_at).replace(" UTC", "")}` : ""}
+            </div>
 
             {messages.map((m, i) => {
               const prev = messages[i - 1];
@@ -577,7 +580,7 @@ export function Workspace({
                       }`}
                       title={metaTitle(m.meta)}
                     >
-                      {m.content}
+                      <BubbleText text={m.content} />
                     </div>
                   </div>
                   <div className="msg-actions">
@@ -592,7 +595,9 @@ export function Workspace({
             {draft && (
               <div className="msg-wrap">
                 <div className="msg bot">
-                  <div className="bubble streaming">{draft}</div>
+                  <div className="bubble streaming">
+                    <BubbleText text={draft} />
+                  </div>
                 </div>
               </div>
             )}
