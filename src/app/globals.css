@@ -1951,3 +1951,239 @@ p { margin: 0; }
   cursor: default;
   opacity: 0.7;
 }
+
+/* ---------- Grok Bot look: paper, floating pills, soft bubbles ---------- */
+
+/* Light is the default now. Dark keeps the same frame in graphite. */
+:root {
+  --bg: #f6f6f4;
+  --sidebar: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f1f0ed;
+  --elevated: #ffffff;
+  --border: #e3e1dc;
+  --hairline: rgba(0, 0, 0, 0.07);
+  --text: #141311;
+  --text-2: rgba(20, 19, 17, 0.64);
+  --text-3: rgba(20, 19, 17, 0.44);
+  --bot-bubble: #ecebe7;
+  --user-bubble: #171614;
+  --user-bubble-text: #fbfaf8;
+  --amber-soft: rgba(224, 138, 12, 0.13);
+  --amber-line: rgba(196, 120, 8, 0.4);
+  --green-soft: rgba(20, 160, 90, 0.12);
+  --red-soft: rgba(214, 48, 62, 0.1);
+  --ink: 0, 0, 0;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: #131211;
+  --sidebar: #181716;
+  --surface: #232220;
+  --surface-2: #2a2927;
+  --elevated: #2e2d2a;
+  --border: #383836;
+  --hairline: rgba(255, 255, 255, 0.07);
+  --text: #e6e5e3;
+  --text-2: rgba(230, 229, 227, 0.66);
+  --text-3: rgba(230, 229, 227, 0.45);
+  --bot-bubble: #262523;
+  --user-bubble: #f2f0ec;
+  --user-bubble-text: #16150f;
+  --amber-soft: rgba(245, 165, 36, 0.14);
+  --amber-line: rgba(245, 165, 36, 0.4);
+  --green-soft: rgba(47, 203, 122, 0.13);
+  --red-soft: rgba(255, 90, 103, 0.12);
+  --ink: 255, 255, 255;
+  color-scheme: dark;
+}
+
+/* Header: avatar and name sit together, close to the app's top pill. */
+.room-head {
+  height: 58px;
+  padding: 0 16px;
+  gap: 12px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--hairline);
+}
+.room-id { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.room-id-text { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
+.room-id-text b { font-size: 15px; font-weight: 620; }
+.room-id-text .state { font-size: 11.5px; }
+
+/* Chat: soft grey bubbles for the bot, black for you, no tails. */
+.transcript { padding: 10px 20px 6px; }
+.msg { margin-bottom: 4px; }
+.msg .bubble {
+  max-width: 560px;
+  padding: 10px 14px;
+  border-radius: 20px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.msg.bot .bubble { background: var(--bot-bubble); color: var(--text); border-bottom-left-radius: 20px; }
+.msg.user .bubble { background: var(--user-bubble); color: var(--user-bubble-text); border-bottom-right-radius: 20px; }
+.msg-wrap + .msg-wrap { margin-top: 4px; }
+.msg-author { margin: 12px 0 5px; font-size: 11.5px; }
+.dayline { font-size: 12px; padding: 14px 0 10px; }
+.approval {
+  border-color: var(--border);
+  border-radius: 20px;
+  box-shadow: 0 12px 30px -26px rgba(0, 0, 0, 0.45);
+}
+.worklog { border-radius: 18px; }
+
+/* Composer: one floating white pill, with the + beside it. */
+.composer-wrap { padding: 6px 20px 12px; background: var(--bg); }
+.composer {
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.composer:focus-within { border-color: transparent; }
+.composer-field {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  padding: 5px 5px 5px 16px;
+  border-radius: 24px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: 0 14px 34px -26px rgba(0, 0, 0, 0.55);
+  transition: border-color 0.15s var(--ease);
+}
+.composer:focus-within .composer-field { border-color: rgba(var(--ink), 0.24); }
+.composer .attach-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  flex: none;
+  cursor: pointer;
+  box-shadow: 0 12px 28px -22px rgba(0, 0, 0, 0.5);
+}
+.composer .attach-btn:hover { background: var(--surface-2); }
+.composer .attach-btn.mic-btn,
+.composer .attach-btn.skill-btn {
+  width: 34px;
+  height: 34px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-2);
+  font-size: 15px;
+}
+.composer .attach-btn.mic-btn:hover,
+.composer .attach-btn.skill-btn:hover { background: rgba(var(--ink), 0.07); color: var(--text); }
+.composer .send { box-shadow: 0 8px 20px -14px rgba(0, 0, 0, 0.5); }
+.composer-hint { font-size: 11px; margin-top: 7px; }
+
+/* A phone: the app's own screen. Bots open from the round button on the left. */
+@media (max-width: 860px) {
+  .app, .app.has-right { background: var(--bg); }
+  .room-head {
+    height: auto;
+    padding: max(8px, env(safe-area-inset-top)) 12px 6px;
+    gap: 8px;
+    background: transparent;
+    border-bottom: 0;
+  }
+  .nav-toggle {
+    display: inline-grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    box-shadow: 0 12px 28px -22px rgba(0, 0, 0, 0.55);
+    font-size: 0;
+    flex: none;
+  }
+  .nav-toggle .bars { display: none; }
+  .nav-toggle::before { content: "\2039"; font-size: 24px; line-height: 1; transform: translateY(-1px); }
+  .room-id {
+    flex: 0 1 auto;
+    min-width: 0;
+    height: 44px;
+    padding: 4px 14px 4px 5px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    box-shadow: 0 12px 28px -22px rgba(0, 0, 0, 0.55);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .room-id .av { width: 34px; height: 34px; font-size: 12px; }
+  .room-id-text b { font-size: 15px; }
+  .room-id-text .state { font-size: 11px; }
+  .room-head .icon-btn[aria-label="Find in chat"],
+  .room-head .icon-btn[aria-label="Tasks"],
+  .room-head .icon-btn[aria-label="Computer"] { display: none; }
+  .room-head .icon-btn[aria-label="Bot details"] {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    box-shadow: 0 12px 28px -22px rgba(0, 0, 0, 0.55);
+    flex: none;
+  }
+
+  .transcript { padding: 2px 12px 6px; }
+  .msg-author { display: none; }
+  .msg-actions { display: none; }
+  .msg .bubble {
+    max-width: 86%;
+    padding: 11px 15px;
+    font-size: 16px;
+    border-radius: 22px;
+  }
+  .msg.bot .bubble { border-bottom-left-radius: 22px; }
+  .msg.user .bubble { border-bottom-right-radius: 22px; }
+
+  .composer-wrap { padding: 6px 10px max(10px, env(safe-area-inset-bottom)); }
+  .composer { gap: 8px; }
+  .composer .attach-btn { width: 44px; height: 44px; }
+  .composer-field { min-height: 46px; padding: 4px 5px 4px 14px; }
+  .composer-field textarea { font-size: 16px; padding: 11px 0; }
+  .composer-hint { padding: 0 6px; }
+
+  /* The bot list: a full, roomy list, like the app's Bots screen. */
+  .sidebar { width: min(100%, 420px); background: var(--sidebar); }
+  .bot-row { min-height: 60px; border-radius: 14px; }
+  .side-top { padding-top: max(14px, env(safe-area-inset-top)); }
+
+  /* Details, computer and tasks: a full screen sheet on a phone. */
+  .details {
+    width: 100%;
+    max-width: none;
+    left: 0;
+    background: var(--bg);
+    box-shadow: none;
+  }
+  .details.open::before { display: none; }
+  .pane-head { padding: max(12px, env(safe-area-inset-top)) 12px 10px 16px; }
+}
+
+@media (max-width: 560px) {
+  .hero { text-align: center; padding-top: 34px; }
+  .hero-actions { flex-direction: column; }
+  .hero-actions .btn { justify-content: center; }
+  .feature-list { text-align: left; }
+  .limits { flex-wrap: wrap; }
+}

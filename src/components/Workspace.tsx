@@ -482,12 +482,14 @@ export function Workspace({
         )}
         <header className="room-head">
           <NavToggle />
-          <span className={`av sm ${bot.status}`} style={avatarStyle(bot)}>{initials(bot.name)}</span>
           <div className="room-id">
-            <b>{bot.name}</b>
-            <span className={`state state-${bot.status}`}>
-              {bot.status === "working" && <i className="spinner" />}
-              {statusLabel(bot.status)}
+            <span className={`av sm ${bot.status}`} style={avatarStyle(bot)}>{initials(bot.name)}</span>
+            <span className="room-id-text">
+              <b>{bot.name}</b>
+              <span className={`state state-${bot.status}`}>
+                {bot.status === "working" && <i className="spinner" />}
+                {statusLabel(bot.status)}
+              </span>
             </span>
           </div>
           <span className="grow" />
@@ -689,54 +691,56 @@ export function Workspace({
             >
               {uploading ? <i className="spinner" /> : "+"}
             </button>
-            {skills.length > 0 && (
+            <div className="composer-field">
+              <textarea
+                ref={textRef}
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" && !e.shiftKey) {
+                    e.preventDefault();
+                    void send();
+                  }
+                }}
+                placeholder={readOnly ? "Read-only bot. You can watch and read." : atLimit ? "Daily limit reached." : `Ask ${bot.name}`}
+                rows={1}
+                disabled={busy || atLimit || readOnly}
+                aria-label="Message the bot"
+              />
+              {skills.length > 0 && (
+                <button
+                  type="button"
+                  className="attach-btn skill-btn"
+                  onClick={() => setSkillOpen((v) => !v)}
+                  aria-label="Insert a skill"
+                  title="Skills"
+                >
+                  ⌁
+                </button>
+              )}
               <button
                 type="button"
-                className="attach-btn skill-btn"
-                onClick={() => setSkillOpen((v) => !v)}
-                aria-label="Insert a skill"
-                title="Skills"
+                className="attach-btn mic-btn"
+                onClick={() => setVoiceOpen(true)}
+                disabled={busy || atLimit}
+                aria-label={`Talk to ${bot.name} live`}
+                title="Talk live (voice)"
               >
-                ⌁
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden>
+                  <rect x="5.5" y="1.4" width="5" height="8.2" rx="2.5" stroke="currentColor" strokeWidth="1.4" />
+                  <path d="M3.1 7.6a4.9 4.9 0 0 0 9.8 0M8 12.4v2.2" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+                </svg>
               </button>
-            )}
-            <button
-              type="button"
-              className="attach-btn mic-btn"
-              onClick={() => setVoiceOpen(true)}
-              disabled={busy || atLimit}
-              aria-label={`Talk to ${bot.name} live`}
-              title="Talk live (voice)"
-            >
-              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden>
-                <rect x="5.5" y="1.4" width="5" height="8.2" rx="2.5" stroke="currentColor" strokeWidth="1.4" />
-                <path d="M3.1 7.6a4.9 4.9 0 0 0 9.8 0M8 12.4v2.2" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
-              </svg>
-            </button>
-            <textarea
-              ref={textRef}
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" && !e.shiftKey) {
-                  e.preventDefault();
-                  void send();
-                }
-              }}
-              placeholder={readOnly ? "Read-only bot. You can watch and read." : atLimit ? "Daily limit reached." : `Message ${bot.name}`}
-              rows={1}
-              disabled={busy || atLimit || readOnly}
-              aria-label="Message the bot"
-            />
-            {busy ? (
-              <button className="send stop" type="button" onClick={stop} aria-label="Stop work" title="Stop work">
-                ■
-              </button>
-            ) : (
-              <button className="send" type="submit" disabled={atLimit || readOnly || !input.trim()} aria-label="Send">
-                ↑
-              </button>
-            )}
+              {busy ? (
+                <button className="send stop" type="button" onClick={stop} aria-label="Stop work" title="Stop work">
+                  ■
+                </button>
+              ) : (
+                <button className="send" type="submit" disabled={atLimit || readOnly || !input.trim()} aria-label="Send">
+                  ↑
+                </button>
+              )}
+            </div>
           </form>
           <div className="composer-hint">
             <span>{used}/{messageLimit === Infinity ? "∞" : messageLimit} messages today</span>

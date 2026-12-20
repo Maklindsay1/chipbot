@@ -14,25 +14,26 @@ const ThemeCtx = createContext<{ choice: ThemeChoice; setChoice: (t: ThemeChoice
 });
 
 /* Runs before paint so the first frame already has the right theme. */
-export const THEME_SCRIPT = `(function(){try{var c=localStorage.getItem("${KEY}")||"system";var d=c==="dark"||(c==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-theme",d?"dark":"light");}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();`;
+export const THEME_SCRIPT = `(function(){try{var c=localStorage.getItem("${KEY}")||"light";var d=c==="dark"||(c==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-theme",d?"dark":"light");}catch(e){document.documentElement.setAttribute("data-theme","light");}})();`;
 
 export function applyTheme(choice: ThemeChoice) {
-  const dark = choice === "dark" || (choice === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  /* Light is the default, the way the Grok Bot app looks. */
+  const dark = choice === "dark";
   document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute("content", dark ? "#131211" : "#faf9f7");
+  if (meta) meta.setAttribute("content", dark ? "#131211" : "#f6f6f4");
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [choice, setChoiceState] = useState<ThemeChoice>("system");
+  const [choice, setChoiceState] = useState<ThemeChoice>("light");
 
   useEffect(() => {
-    const saved = (localStorage.getItem(KEY) as ThemeChoice | null) ?? "system";
+    const saved = (localStorage.getItem(KEY) as ThemeChoice | null) ?? "light";
     setChoiceState(saved);
     applyTheme(saved);
     const mq = window.matchMedia("(prefers-color-scheme: dark)");
     const onChange = () => {
-      if ((localStorage.getItem(KEY) ?? "system") === "system") applyTheme("system");
+      if ((localStorage.getItem(KEY) ?? "light") === "system") applyTheme("system");
     };
     mq.addEventListener("change", onChange);
     return () => mq.removeEventListener("change", onChange);

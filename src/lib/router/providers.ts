@@ -95,9 +95,11 @@ export const PROVIDERS: ProviderDef[] = [
     id: "kilo",
     label: "Kilo free gateway (no key)",
     baseUrl: () => "https://ai-gateway.kilo.ai/api/v1",
-    models: { cheap: "kilo-auto/free", strong: "kilo-auto/free" },
+    /* A named free model, not "auto": auto can land on a reasoning-only model
+       that returns no text and looks like an empty reply. */
+    models: { cheap: "upstage/solar-mini-4-5-free", strong: "upstage/solar-mini-4-5-free" },
     dailyCap: 400,
-    note: "No key. About 200 requests an hour for each IP address. Free models only.",
+    note: "No key. About 200 requests an hour for each IP address. Solar Mini 4.5 is free.",
     free: true,
   },
   {
